@@ -1,0 +1,79 @@
+:root {
+    --primary: #6366f1;
+    --dark: #0f172a;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar Flex Layout */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo span { color: var(--primary); font-weight: 800; }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+/* Main App Flex Layout */
+.app-container {
+    display: flex;
+    flex: 1;
+    gap: 20px;
+    padding: 20px;
+    animation: slideUp 0.8s ease-out;
+}
+
+.editor-box, .preview-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    outline: none;
+    resize: none;
+}
+
+#preview-output { color: #f8fafc; }
+
+/* Animation */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
